@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -263,31 +263,6 @@ export default function KebijakanPage() {
 		setTimeout(() => setCookieSavedMsg(""), 3000);
 	};
 
-	const handleDownloadPersonalData = () => {
-		const storedUser = localStorage.getItem("tiketku_user");
-		const userObj = storedUser
-			? JSON.parse(storedUser)
-			: { nama: "Pengguna Tamu", email: "belum-login@tiketku.id" };
-
-		const report = {
-			platform: "TiketKu Ecosystem",
-			exportedAt: new Date().toISOString(),
-			compliance: "UU PDP No. 27 Tahun 2022 - Hak Akses Subjek Data",
-			userProfile: userObj,
-			cookiePreferences: cookies,
-		};
-
-		const blob = new Blob([JSON.stringify(report, null, 2)], {
-			type: "application/json",
-		});
-		const url = URL.createObjectURL(blob);
-		const a = document.createElement("a");
-		a.href = url;
-		a.download = `data-pribadi-tiketku-${Date.now()}.json`;
-		a.click();
-		URL.revokeObjectURL(url);
-	};
-
 	return (
 		<div
 			className="min-vh-100 pb-5"
@@ -462,25 +437,15 @@ export default function KebijakanPage() {
 
 						<div className="card border-primary border-opacity-25 shadow-sm rounded-4 mb-4 bg-white">
 							<div className="card-body p-4">
-								<div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-									<div>
-										<h5 className="fw-bold mb-1 text-primary">
-											<i className="bi bi-sliders me-2"></i>Pusat Kontrol
-											Privasi &amp; Cookie Anda
-										</h5>
-										<p className="text-muted small mb-0">
-											Sesuai Bab 6 &amp; Bab 7, kelola izin penggunaan cookie
-											atau unduh salinan Data Pribadi Anda secara langsung.
-										</p>
-									</div>
-									<button
-										type="button"
-										onClick={handleDownloadPersonalData}
-										className="btn btn-outline-primary btn-sm fw-semibold"
-									>
-										<i className="bi bi-download me-1"></i> Unduh Data Saya
-										(JSON)
-									</button>
+								<div className="mb-3">
+									<h5 className="fw-bold mb-1 text-primary">
+										<i className="bi bi-sliders me-2"></i>Pusat Kontrol
+										Privasi &amp; Cookie Anda
+									</h5>
+									<p className="text-muted small mb-0">
+										Sesuai Bab 6 &amp; Bab 7, kelola izin penggunaan cookie
+										Anda secara langsung di bawah ini.
+									</p>
 								</div>
 
 								<div className="row g-2 mb-3">
