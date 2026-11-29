@@ -6,30 +6,30 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+	variable: "--font-geist-sans",
+	subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+	variable: "--font-geist-mono",
+	subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "TiketKu - Solusi Tiket & Hotel Terbaik",
-  description: "Platform pemesanan tiket pesawat dan hotel terpercaya",
+	title: "TiketKu - Solusi Tiket & Hotel Terbaik",
+	description: "Platform pemesanan tiket pesawat dan hotel terpercaya",
 };
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return (
-    <html lang="id" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>
-        <Shell>{children}</Shell>
-      </body>
-    </html>
-  );
+	return (
+		<html lang="id" className={`${geistSans.variable} ${geistMono.variable}`}>
+			<body>
+				<Shell>{children}</Shell>
+			</body>
+		</html>
+	);
 }

@@ -7,18 +7,18 @@ import Footer from "./footer";
 const STANDALONE_PAGES = ["/auth"];
 
 export const Shell = ({ children }: { children: React.ReactNode }) => {
-  const pathname = usePathname();
+	const pathname = usePathname();
 
-  if (STANDALONE_PAGES.includes(pathname)) {
-    return <>{children}</>;
-  }
+	if (STANDALONE_PAGES.includes(pathname)) {
+		return <>{children}</>;
+	}
 
-  return (
-    <>
-      <Header />
-      {children}
-      <Footer />
-    </>
-  );
+	return (
+		<>
+			<Header />
+			{children}
+			<Footer />
+		</>
+	);
 };
 
