@@ -1,4 +1,4 @@
-try { process.loadEnvFile(); } catch {}
+import "./env";
 import { db } from "./index";
 import { destinations, packages } from "./schema";
 import { PAKET_DATA } from "../app/paket/data/paket";

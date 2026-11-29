@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
-import { hotelBookings } from "@/db/schema";
-import { desc } from "drizzle-orm";
+import { hotelBookings, hotels } from "@/db/schema";
+import { desc, eq } from "drizzle-orm";
 
 export async function POST(request: Request) {
     try {
@@ -44,8 +44,23 @@ export async function POST(request: Request) {
 export async function GET() {
     try {
         const allBookings = await db
-            .select()
+            .select({
+                id: hotelBookings.id,
+                orderId: hotelBookings.orderId,
+                hotelId: hotelBookings.hotelId,
+                hotelName: hotelBookings.hotelName,
+                hotelLocation: hotelBookings.hotelLocation,
+                roomBrief: hotelBookings.roomBrief,
+                guestName: hotelBookings.guestName,
+                hasBreakfast: hotelBookings.hasBreakfast,
+                paymentMethod: hotelBookings.paymentMethod,
+                totalPrice: hotelBookings.totalPrice,
+                status: hotelBookings.status,
+                createdAt: hotelBookings.createdAt,
+                hotelImage: hotels.image,
+            })
             .from(hotelBookings)
+            .leftJoin(hotels, eq(hotelBookings.hotelId, hotels.id))
             .orderBy(desc(hotelBookings.createdAt));
 
         return NextResponse.json(allBookings);

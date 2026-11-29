@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import styles from "./histori.module.css";
+import { HOTELS_LIST } from "../hotel/data/hotels";
 
 interface HotelBookingRecord {
     id: number;
@@ -9,6 +10,7 @@ interface HotelBookingRecord {
     hotelId: number;
     hotelName: string;
     hotelLocation: string;
+    hotelImage?: string | null;
     roomBrief: string;
     guestName: string;
     hasBreakfast: number;
@@ -117,10 +119,10 @@ export default function HistoriPage() {
             .then((data: HotelBookingRecord[]) => {
                 if (Array.isArray(data) && data.length > 0) {
                     const mapped: HotelHistoryItem[] = data.map((item) => {
-                        const hotelImgNum = item.hotelId >= 1 && item.hotelId <= 5 ? item.hotelId : 1;
+                        const matchedHotel = HOTELS_LIST.find((h) => h.id === item.hotelId);
                         return {
                             key: `db-hotel-${item.id}`,
-                            image: `/hotel/${hotelImgNum}.png`,
+                            image: item.hotelImage || matchedHotel?.image || "/hotel/1/1.png",
                             name: item.hotelName,
                             location: item.hotelLocation || "Indonesia",
                             checkIn: item.roomBrief || "Sesuai Pesanan",
