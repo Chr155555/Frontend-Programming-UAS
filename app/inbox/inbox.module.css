@@ -364,3 +364,97 @@
 .chatSendBtn:hover {
 	background-color: #005fa3;
 }
+
+@media (max-width: 992px) {
+	.container {
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.sidebar {
+		width: 100%;
+		min-height: auto;
+		padding: 1.25rem 1.5rem;
+	}
+
+	.sidebarTitle {
+		margin-bottom: 0.85rem;
+	}
+
+	.sidebarItems {
+		flex-direction: row;
+		gap: 0.75rem;
+	}
+
+	.sidebarLink {
+		width: auto;
+		flex: 1;
+		justify-content: center;
+	}
+
+	.notifSection,
+	.chatCard {
+		width: 100%;
+	}
+}
+
+@media (max-width: 768px) {
+	.chatCard {
+		flex-direction: column;
+		height: auto;
+		min-height: 620px;
+	}
+
+	.chatListPane {
+		width: 100%;
+		border-right: none;
+		border-bottom: 1px solid #e2e8f0;
+		max-height: 220px;
+	}
+
+	.chatRoomPane {
+		min-height: 400px;
+	}
+}
+
+@media (max-width: 576px) {
+	.pageWrapper {
+		padding: 1.25rem 1rem;
+	}
+
+	.sidebar {
+		padding: 1rem;
+	}
+
+	.sidebarTitle {
+		font-size: 1.35rem;
+	}
+
+	.sidebarLink {
+		font-size: 0.95rem;
+		padding: 0.5rem 0.65rem;
+	}
+
+	.notifCard {
+		padding: 1rem 1.15rem;
+	}
+
+	.notifHeader {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+	}
+
+	.messageRow {
+		max-width: 88%;
+	}
+
+	.chatInputForm {
+		padding: 0.75rem 1rem;
+		gap: 0.5rem;
+	}
+
+	.chatSendBtn {
+		padding: 0.6rem 0.95rem;
+	}
+}

@@ -228,3 +228,87 @@
     font-size: 0.85rem;
     opacity: 0.9;
 }
+
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .menuList {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        padding-left: 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .contentCard {
+        width: 100%;
+        min-height: auto;
+        padding: 1.5rem 1.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .pageWrapper {
+        padding: 1.25rem 1rem;
+    }
+
+    .sidebar {
+        padding: 1.25rem 1rem;
+    }
+
+    .userName {
+        font-size: 1.4rem;
+    }
+
+    .avatarCircle {
+        width: 104px;
+        height: 104px;
+        font-size: 3.5rem;
+    }
+
+    .menuList {
+        gap: 1rem;
+    }
+
+    .menuLink,
+    .logoutBtn {
+        font-size: 0.95rem;
+    }
+
+    .contentCard {
+        padding: 1.25rem 1.15rem;
+    }
+
+    .cardTitle {
+        font-size: 1.35rem;
+        margin-bottom: 1rem;
+    }
+
+    .accountInfo {
+        font-size: 0.95rem;
+    }
+
+    .passwordLine {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .infoNote {
+        font-size: 1rem;
+    }
+
+    .wishlistGrid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 0.85rem;
+    }
+}

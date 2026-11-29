@@ -325,3 +325,75 @@
 .copiedBtn:hover {
 	background-color: #15803d;
 }
+
+@media (max-width: 992px) {
+	.heroSlide {
+		min-height: 400px;
+		padding: 44px 0 56px;
+	}
+
+	.heroTitle {
+		font-size: 2rem;
+	}
+
+	.cardGrid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 20px;
+	}
+}
+
+@media (max-width: 576px) {
+	.homeWrapper {
+		padding-bottom: 48px;
+	}
+
+	.heroSlide {
+		min-height: 360px;
+		padding: 36px 0 48px;
+	}
+
+	.heroTitle {
+		font-size: 1.65rem;
+	}
+
+	.heroSubtitle {
+		font-size: 0.95rem;
+		margin-bottom: 24px;
+	}
+
+	.heroStats {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.statCard {
+		padding: 16px;
+	}
+
+	.statNumber {
+		font-size: 1.25rem;
+	}
+
+	.contentSection {
+		padding-top: 36px;
+	}
+
+	.flightSection {
+		padding-top: 40px;
+	}
+
+	.sectionHeader {
+		flex-direction: column;
+		align-items: flex-start;
+		margin-bottom: 20px;
+	}
+
+	.sectionTitle {
+		font-size: 1.25rem;
+	}
+
+	.cardGrid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+}
