@@ -452,7 +452,7 @@ export default function KebijakanPage() {
 									Selamat datang di situs <strong>TiketKu</strong>.
 								</p>
 								<p className="mb-2 text-secondary small">
-									{`Situs ini dioperasikan oleh TiketKu ("TiketKu", "Perusahaan", atau "Kami"). Kami mengoperasikan situs web dan layanan yang tersedia secara online melalui ekosistem account.bliblitiket.com untuk web, iOS, dan Android.`}
+									{`Situs ini dioperasikan oleh TiketKu ("TiketKu", "Perusahaan", atau "Kami"). Kami mengoperasikan situs web dan layanan yang tersedia secara online melalui ekosistem TiketKu untuk web, iOS, dan Android.`}
 								</p>
 								<p className="mb-0 text-secondary small">
 									{`Di TiketKu, privasi Anda dan perlindungan data pribadi Anda merupakan hal yang sangat penting bagi Kami. Pemberitahuan Privasi ini menjelaskan bagaimana Kami mengumpulkan, menggunakan, menyimpan, dan melindungi Data Pribadi Anda di seluruh platform yang tergabung.`}
