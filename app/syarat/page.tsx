@@ -30,11 +30,11 @@ const sections: Section[] = [
 		items: [
 			{
 				num: "1.",
-				text: "Akun TiketKu adalah akun milik Pengguna yang telah terdaftar atau akan terdaftar dan dapat diakses melalui masing-masing Situs Perusahaan.",
+				text: "Akun TiketKu adalah akun milik Pengguna yang telah terdaftar atau akan terdaftar dan dapat diakses melalui masing-masing layanan di Situs TiketKu.",
 			},
 			{
 				num: "2.",
-				text: "Pengguna dapat melakukan pendaftaran Akun TiketKu melalui salah satu dari entitas Blibli, tiket.com, maupun Ranch dan akun dapat digunakan di masing-masing Situs Perusahaan.",
+				text: "Pengguna dapat melakukan pendaftaran Akun TiketKu melalui salah satu layanan TiketKu (TiketKu Penerbangan, TiketKu Hotel, maupun TiketKu Paket Wisata) dan akun dapat digunakan secara terintegrasi di seluruh Situs TiketKu.",
 			},
 			{
 				num: "3.",
@@ -100,15 +100,15 @@ const sections: Section[] = [
 				subItems: [
 					{
 						label: "a.",
-						text: "Penggabungan Akun yang sudah terdaftar di masing-masing Situs Perusahaan: Akun yang sudah terdaftar di masing-masing Situs Perusahaan dan memiliki 1 (Satu) nomor telepon terverifikasi yang sama akan otomatis tergabung menjadi 1 (Satu) Akun TiketKu.",
+						text: "Penggabungan Akun yang sudah terdaftar di masing-masing layanan TiketKu: Akun yang sudah terdaftar dan memiliki 1 (Satu) nomor telepon terverifikasi yang sama akan otomatis tergabung menjadi 1 (Satu) Akun TiketKu.",
 					},
 					{
 						label: "b.",
-						text: "Penggabungan Akun yang memiliki alamat e-mail terverifikasi yang sama: Akun Blibli, Akun Tiket.com, dan Akun Ranch yang memiliki alamat e-mail terverifikasi yang sama akan tergabung menjadi 1 (Satu) Akun TiketKu. Apabila terdapat perbedaan nomor telepon, Pelanggan harus memverifikasi ulang nomor telepon di Akun TiketKu ketika melakukan login di Situs Perusahaan.",
+						text: "Penggabungan Akun yang memiliki alamat e-mail terverifikasi yang sama: Akun layanan TiketKu Penerbangan, TiketKu Hotel, dan TiketKu Paket Wisata yang memiliki alamat e-mail terverifikasi yang sama akan tergabung menjadi 1 (Satu) Akun TiketKu. Apabila terdapat perbedaan nomor telepon, Pelanggan harus memverifikasi ulang nomor telepon di Akun TiketKu ketika melakukan login.",
 					},
 					{
 						label: "c.",
-						text: "Akun Blibli, Akun tiket.com, dan Akun Ranch yang tidak terverifikasi nomor telepon dan alamat e-mail nya tidak akan diproses untuk penggabungan Akun TiketKu.",
+						text: "Akun layanan TiketKu yang tidak terverifikasi nomor telepon dan alamat e-mail-nya tidak akan diproses untuk penggabungan Akun TiketKu.",
 					},
 				],
 			},
@@ -118,11 +118,11 @@ const sections: Section[] = [
 				subItems: [
 					{
 						label: "a.",
-						text: "Bagi Pengguna yang belum terdaftar pada Situs Perusahaan, Pengguna dapat menghentikan dan tidak melanjutkan proses registrasi Akun TiketKu; atau",
+						text: "Bagi Pengguna yang belum terdaftar pada Situs TiketKu, Pengguna dapat menghentikan dan tidak melanjutkan proses registrasi Akun TiketKu; atau",
 					},
 					{
 						label: "b.",
-						text: "Bagi Pengguna yang telah terdaftar pada masing-masing Situs Perusahaan maka Pengguna dapat melakukan penghapusan Akun Blibli, Akun tiket.com, dan Akun Ranch secara terpisah sebelum penggabungan Akun TiketKu dilakukan.",
+						text: "Bagi Pengguna yang telah terdaftar pada masing-masing layanan TiketKu maka Pengguna dapat melakukan penghapusan akun layanan terkait secara terpisah sebelum penggabungan Akun TiketKu dilakukan.",
 					},
 				],
 			},
@@ -180,8 +180,8 @@ export default function SyaratPage() {
 	const [emailVerified, setEmailVerified] = useState(true);
 	const [phoneSame, setPhoneSame] = useState(true);
 	const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([
-		"TiketKu / tiket.com",
-		"Blibli",
+		"TiketKu Penerbangan",
+		"TiketKu Hotel",
 	]);
 
 	const [acceptedAt, setAcceptedAt] = useState<string | null>(null);
@@ -233,8 +233,8 @@ export default function SyaratPage() {
 		if (selectedPlatforms.length < 2) {
 			return {
 				status: "warning",
-				title: "Pilih Minimal 2 Platform Ekosistem",
-				desc: "Pilih minimal 2 platform (Blibli, tiket.com, atau Ranch) untuk mensimulasikan aturan penggabungan akun.",
+				title: "Pilih Minimal 2 Layanan Ekosistem TiketKu",
+				desc: "Pilih minimal 2 layanan (TiketKu Penerbangan, TiketKu Hotel, atau TiketKu Paket Wisata) untuk mensimulasikan aturan penggabungan akun.",
 			};
 		}
 		if (!emailVerified && !phoneSame) {
@@ -321,7 +321,7 @@ export default function SyaratPage() {
 								Syarat dan Ketentuan Penggabungan Akun TiketKu
 							</h1>
 							<p className="mb-0 text-white-50 small">
-								Ekosistem Blibli • tiket.com • Ranch Market • Progres Baca:{" "}
+								Ekosistem TiketKu Penerbangan • TiketKu Hotel • TiketKu Paket Wisata • Progres Baca:{" "}
 								<strong className="text-white">{scrollProgress}%</strong>
 							</p>
 						</div>
@@ -467,7 +467,7 @@ export default function SyaratPage() {
 						<div className="card border-0 shadow-sm rounded-4 mb-4">
 							<div className="card-body p-4">
 								<p className="mb-2 small text-secondary">
-									{`Syarat dan Ketentuan Penggabungan Akun TiketKu ("Syarat dan Ketentuan") berlaku bagi pengguna sebagai pihak yang menggunakan layanan Perusahaan ("Pengguna"), yang disediakan oleh PT Global Digital Niaga Tbk. ("Blibli"), PT Global Tiket Network ("tiket.com"), PT Supra Boga Lestari Tbk. ("Ranch"), dan atau Blibli Group lainnya di kemudian hari. Seluruhnya Blibli, tiket.com, dan Ranch disebut sebagai "Perusahaan".`}
+									{`Syarat dan Ketentuan Penggabungan Akun TiketKu ("Syarat dan Ketentuan") berlaku bagi pengguna sebagai pihak yang menggunakan layanan Perusahaan ("Pengguna"), yang disediakan oleh PT TiketKu Digital Indonesia ("TiketKu") beserta seluruh layanan terintegrasi di dalam ekosistem TiketKu (TiketKu Penerbangan, TiketKu Hotel, dan TiketKu Paket Wisata), yang selanjutnya disebut sebagai "Perusahaan".`}
 								</p>
 								<p className="mb-0 small text-secondary">
 									{`Pengguna harap membaca dengan hati-hati Syarat dan Ketentuan ini. Pengguna wajib membaca, memahami, menerima dan menyetujui Syarat dan Ketentuan ini sebelum melanjutkan proses penggabungan Akun TiketKu.`}
@@ -491,11 +491,14 @@ export default function SyaratPage() {
 
 								<div className="mb-3">
 									<label className="form-label small fw-bold mb-1">
-										1. Pilih Platform Tempat Anda Memiliki Akun:
+										1. Pilih Layanan TiketKu Tempat Anda Memiliki Akun:
 									</label>
 									<div className="d-flex flex-wrap gap-2">
-										{["TiketKu / tiket.com", "Blibli", "Ranch Market"].map(
-											(plat) => {
+										{[
+											"TiketKu Penerbangan",
+											"TiketKu Hotel",
+											"TiketKu Paket Wisata",
+										].map((plat) => {
 												const active = selectedPlatforms.includes(plat);
 												return (
 													<button

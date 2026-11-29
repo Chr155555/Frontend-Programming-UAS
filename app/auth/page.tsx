@@ -757,7 +757,7 @@ function AuthForm() {
 										<strong>1. Pengumpulan &amp; Penggunaan Data Pribadi:</strong>{" "}
 										TiketKu mengumpulkan nama lengkap, email, dan nomor telepon
 										Anda untuk keperluan autentikasi, pemesanan tiket/hotel, dan
-										program loyalitas ekosistem BlibliTiket.
+										program loyalitas ekosistem TiketKu.
 									</p>
 									<p>
 										<strong>2. Dasar Pemrosesan:</strong> Data diproses
@@ -777,8 +777,8 @@ function AuthForm() {
 										<strong>
 											1. Akun Tunggal Ekosistem (Single Sign-On):
 										</strong>{" "}
-										Akun TiketKu dapat digunakan di seluruh jaringan Blibli,
-										tiket.com, dan Ranch.
+										Akun TiketKu dapat digunakan di seluruh layanan TiketKu
+										Penerbangan, TiketKu Hotel, dan TiketKu Paket Wisata.
 									</p>
 									<p>
 										<strong>2. Penggabungan Akun:</strong> Akun yang memiliki
