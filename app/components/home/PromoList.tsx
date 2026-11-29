@@ -87,7 +87,7 @@ export default function PromoList() {
 	};
 
 	return (
-		<section className={styles.contentSection}>
+		<section id="promo" className={styles.contentSection}>
 			<Container>
 				<div className={styles.sectionHeader}>
 					<div>
@@ -103,9 +103,8 @@ export default function PromoList() {
 								key={category}
 								type="button"
 								onClick={() => setSelectedCategory(category)}
-								className={`${styles.filterPill} ${
-									selectedCategory === category ? styles.filterPillActive : ""
-								}`}
+								className={`${styles.filterPill} ${selectedCategory === category ? styles.filterPillActive : ""
+									}`}
 							>
 								{category}
 							</button>
@@ -130,9 +129,8 @@ export default function PromoList() {
 								<button
 									type="button"
 									onClick={() => handleCopyCode(promo.id, promo.code)}
-									className={`${styles.primaryBtn} ${
-										copiedId === promo.id ? styles.copiedBtn : ""
-									}`}
+									className={`${styles.primaryBtn} ${copiedId === promo.id ? styles.copiedBtn : ""
+										}`}
 								>
 									{copiedId === promo.id ? "Kode Tersalin ✓" : "Salin Kode"}
 								</button>
